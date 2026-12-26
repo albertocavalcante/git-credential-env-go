@@ -118,7 +118,7 @@ func loadConfig() helperConfig {
 	}
 }
 
-func getenvOrDefault(name string, fallback string) string {
+func getenvOrDefault(name, fallback string) string {
 	value := os.Getenv(name)
 	if value == "" {
 		return fallback
@@ -147,7 +147,7 @@ func (cfg helperConfig) matches(req credentialRequest) bool {
 	return true
 }
 
-func hostMatches(rawHost string, expectedHost string) bool {
+func hostMatches(rawHost, expectedHost string) bool {
 	hostOnly := rawHost
 	if host, _, found := strings.Cut(rawHost, ":"); found {
 		hostOnly = host
@@ -156,7 +156,7 @@ func hostMatches(rawHost string, expectedHost string) bool {
 	return strings.EqualFold(hostOnly, expectedHost)
 }
 
-func writeResponse(out io.Writer, username string, token string) error {
+func writeResponse(out io.Writer, username, token string) error {
 	writer := bufio.NewWriter(out)
 	if _, err := fmt.Fprintf(writer, "username=%s\npassword=%s\n\n", username, token); err != nil {
 		return fmt.Errorf("write response: %w", err)
