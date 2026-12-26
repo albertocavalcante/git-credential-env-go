@@ -39,6 +39,9 @@ jobs:
       - name: Vet
         run: go vet ./...
 
+      - name: Verify lint configuration
+        run: go tool -modfile=tools/lint/go.mod golangci-lint config verify
+
       - name: Lint
         run: go tool -modfile=tools/lint/go.mod golangci-lint run
 
